@@ -1,3 +1,4 @@
+import {requestPasswordReset,resetPassword} from '../utils/passwordRecovery.js';
 import {loginLimit,profileLimit} from '../middlewares/security.js';
 import {challenge,requireCaptcha} from '../utils/captcha.js';
 import express from 'express';
@@ -7,6 +8,8 @@ import * as c from '../controllers/userController.js';
 import {authenticate,authorizeSuperAdmin,authorizeStaff} from '../middlewares/authMiddleware.js';
 const r=express.Router();
 r.get('/captcha',challenge);
+r.post('/forgot-password',requireCaptcha('otp'),asyncHandler(async(req,res)=>res.json(await requestPasswordReset(req.body.email,req.ip))));
+r.post('/reset-password',requireCaptcha('otp'),asyncHandler(async(req,res)=>res.json(await resetPassword(req.body,req.ip))));
 r.route('/').post(requireCaptcha('signup'),c.createUser).get(authenticate,authorizeSuperAdmin,c.getAllUsers);
 r.post('/registration-otp',requireCaptcha('otp'),c.requestRegistrationOtp);
 r.post('/auth',requireCaptcha('login'),loginLimit,c.loginUser); r.post('/logout',c.logoutCurrentUser);
