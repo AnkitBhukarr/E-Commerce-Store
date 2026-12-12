@@ -1,5 +1,7 @@
 # CampusCart — college marketplace
 
+> This is the original MERN version. CampusCart v2 (Android app, website and admin panel on Supabase) lives in [AnkitBhukarr/campuscart](https://github.com/AnkitBhukarr/campuscart); its website is live at https://campuscart-nith.web.app.
+
 This updates the existing MERN store; it is not a separate project. Customer and management portals share the backend and have separate navigation and sign-in screens.
 
 ## Start
@@ -30,7 +32,7 @@ npm run build
 npm start
 ```
 
-Open http://localhost:5010/. Express serves the frontend and supports direct links. For an internet deployment, provide HTTPS, set `NODE_ENV=production` (secure cookies require HTTPS), and persist MongoDB plus `uploads/`. The current Google Cloud deployment and operating notes are in [DEPLOYMENT.md](DEPLOYMENT.md). New customer signup requires an emailed OTP; configure SMTP before accepting registrations (see DEPLOYMENT.md).
+Open http://localhost:5010/. Express serves the frontend and supports direct links. For an internet deployment, provide HTTPS, set `NODE_ENV=production` (secure cookies require HTTPS), and persist MongoDB plus `uploads/`. The Google Cloud deployment and operating notes are in [DEPLOYMENT.md](DEPLOYMENT.md); that deployment is currently offline. New customer signup requires an emailed OTP; configure SMTP before accepting registrations (see DEPLOYMENT.md).
 
 ## First Super Administrator
 
